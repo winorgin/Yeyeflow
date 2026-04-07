@@ -197,7 +197,7 @@ function createMainWindow(): Promise<void> {
 
     const isDev = process.env.NODE_ENV === "dev" || !app.isPackaged;
     if (process.env.VITE_DEV) {
-      void win.loadURL("http://localhost:50188");
+      void win.loadURL("http://localhost:5173");
     } else {
       const htmlPath = isDev
         ? path.join(process.cwd(), "data", "web", "index.html")
@@ -238,7 +238,7 @@ app.whenReady().then(async () => {
     // 使用自定义路径加载模块
     const mod = requireWithCustomPaths(servePath);
     closeServeFn = mod.closeServe;
-    const port = await mod.default(true);
+    const port = await mod.default(false);
     process.env.PORT = port;
     await new Promise<void>((resolve, reject) => {
       setTimeout(() => {
