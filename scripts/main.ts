@@ -313,7 +313,8 @@ app.whenReady().then(async () => {
 });
 
 app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") app.quit();
+  // 不退出进程，保持后端服务运行，方便网页版继续使用
+  // 若要完全退出，请右键系统托盘图标选择退出，或手动关闭终端
 });
 
 app.on("activate", () => {
